@@ -1,34 +1,21 @@
 class WaterCalculator {
-
   final double weight;
 
   WaterCalculator({required this.weight});
 
-  // int calculateWater(){
-  //
-  //   /// TODO 9
-  //   /// Calculate the daily water intake
-  //   /// Formula:
-  //   /// weight * 35
-  //   ///
-  //   /// Return the result in ml as integer
-  //
-  // }
-
-  String getAdvice(int water){
-
-    /// TODO 10
-    /// If water is greater than 2500
-    /// return a message about excellent hydration
-
-    /// TODO 11
-    /// If water is between 2000 and 2500
-    /// return a message about healthy hydration
-
-    /// TODO 12
-    /// Otherwise
-    /// return a message telling the user to drink more water
-
+  // Calculate daily water intake (ml)
+  int calculateWater() {
+    return (weight * 35).toInt();
   }
 
+  // Provide hydration advice
+  String getAdvice(int water) {
+    if (water > 2500) {
+      return "Excellent! You're well hydrated 💧";
+    } else if (water >= 2000) {
+      return "Good job! Keep maintaining your hydration 👍";
+    } else {
+      return "You should drink more water 🚰";
+    }
+  }
 }

@@ -4,13 +4,16 @@ class ResultPage extends StatelessWidget {
   final int water;
   final String advice;
 
-  const ResultPage({super.key, required this.water, required this.advice});
+  const ResultPage({
+    super.key,
+    required this.water,
+    required this.advice,
+  });
 
   @override
   Widget build(BuildContext context) {
-    /// TODO 13
-    /// Calculate number of glasses
-    /// One glass = 250 ml
+    // Calculate number of glasses (1 glass = 250 ml)
+    int glasses = (water / 250).ceil();
 
     return Scaffold(
       body: Container(
@@ -19,7 +22,10 @@ class ResultPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFE3F2FD), Color(0xFFBBDEFB)],
+            colors: [
+              Color(0xFFE6CFA9),
+              Color(0xFFE7D283),
+            ],
           ),
         ),
         child: Column(
@@ -28,29 +34,67 @@ class ResultPage extends StatelessWidget {
             const Icon(
               Icons.local_drink_rounded,
               size: 100,
-              color: Colors.blueAccent,
+              color: Colors.lightBlue,
             ),
 
             const SizedBox(height: 20),
 
-            /// TODO 14
-            /// Display the water amount in ml
+            // Water amount
+            Text(
+              "$water ml",
+              style: const TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF854836),
+              ),
+            ),
 
-            /// TODO 15
-            /// Display number of glasses
+            const SizedBox(height: 10),
 
-            /// TODO 16
-            /// Display advice text
+            // Glass count
+            Text(
+              "$glasses glasses",
+              style: const TextStyle(
+                fontSize: 20,
+                color: Colors.black87,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30),
+              child: Text(
+                advice,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 18,
+                  color: Color(0xFF7B4019),
+                ),
+              ),
+            ),
+
             const SizedBox(height: 40),
 
+            // Recalculate button
             ElevatedButton.icon(
               onPressed: () {
-                /// TODO 17
-                /// Go back to previous page using Navigator.pop()
+                Navigator.pop(context);
               },
-
               icon: const Icon(Icons.refresh),
               label: const Text("RECALCULATE"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFFD39D55),
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 15,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
             ),
           ],
         ),
