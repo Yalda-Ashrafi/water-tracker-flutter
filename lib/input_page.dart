@@ -8,7 +8,7 @@ class InputPage extends StatefulWidget {
   @override
   _InputPageState createState() => _InputPageState();
 }
-git add .
+
 class _InputPageState extends State<InputPage> {
   // TODO 1: Variable to store the user's weight
   double weight = 60.0;
